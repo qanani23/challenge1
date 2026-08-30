@@ -1,0 +1,303 @@
+/* Conversational Session Styles */
+
+.session-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: calc(100vh - 72px); /* Account for app header */
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-bg);
+}
+
+/* Top Bar */
+.session-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1rem;
+  background-color: var(--color-surface);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+.session-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.recording-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-danger);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.session-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.session-timer-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-muted);
+}
+
+.timer-icon {
+  font-size: 18px;
+}
+
+.session-timer-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: bold;
+}
+
+/* Chat Area */
+.chat-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 5rem 1rem 10rem 1rem; /* pt-20 pb-40 */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-sizing: border-box;
+  scrollbar-width: none;
+}
+.chat-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Chat bubble styling for user */
+.chat-bubble-user-wrapper {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  width: 100%;
+  align-self: flex-end;
+  margin-left: auto;
+  max-width: 90%;
+}
+
+.chat-bubble-user {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: 1rem;
+  border-bottom-right-radius: 0.125rem;
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* Chat bubble styling for AI */
+.chat-bubble-ai-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 90%;
+}
+
+.chat-bubble-ai-img {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.chat-bubble-ai {
+  background-color: #eceef0;
+  color: var(--color-text);
+  border-radius: 1rem;
+  border-bottom-left-radius: 0.125rem;
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* Bottom Controls */
+.bottom-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(to top, var(--color-surface) 0%, rgba(247, 249, 251, 0.9) 70%, transparent 100%);
+  padding: 3rem 1rem 2rem 1rem;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  box-sizing: border-box;
+}
+
+/* Waveform Animation */
+.waveform-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.25rem;
+  height: 2rem;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.waveform-container.active {
+  opacity: 1;
+}
+
+@keyframes wave-pulse {
+  0% { height: 20%; }
+  100% { height: 100%; }
+}
+
+.wave-bar {
+  width: 4px;
+  background-color: var(--color-accent);
+  border-radius: 999px;
+  height: 30%;
+  animation: wave-pulse 1s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+.waveform-container.active .wave-bar {
+  animation-play-state: running;
+}
+
+/* Action Buttons */
+.action-buttons-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 24rem;
+}
+
+.control-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.mute-btn {
+  width: 3rem;
+  height: 3rem;
+  background-color: #e6e8ea;
+  color: var(--color-text);
+}
+.mute-btn:hover { background-color: #e0e3e5; }
+.mute-btn.hidden { display: none !important; }
+
+/* Continuous mode muted state */
+.mute-btn.muted {
+  background-color: #ffdad6;
+  color: #93000a;
+}
+
+.center-mic-btn {
+  width: 5rem;
+  height: 5rem;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 144, 169, 0.3);
+}
+.center-mic-btn:hover { transform: scale(1.05); }
+.center-mic-btn:active { transform: scale(0.95); }
+.center-mic-btn .material-symbols-outlined { font-size: 32px; z-index: 10; position: relative; }
+
+/* Center button states */
+.center-mic-btn.recording {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  transform: scale(1.05);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.center-mic-btn.muted {
+  background-color: #e6e8ea;
+  color: var(--color-text-muted);
+  box-shadow: none;
+}
+
+.end-btn {
+  width: 3rem;
+  height: 3rem;
+  background-color: #ffdad6;
+  color: #93000a;
+}
+.end-btn:hover { background-color: var(--color-danger); color: #ffffff; }
+
+.mic-mode-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0.75rem;
+  gap: 0.25rem;
+}
+
+.mic-mode-hint {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+.mic-mode-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 6px 32px 6px 12px;
+  outline: none;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath fill='none' d='M0 0h24v24H0z'/%3E%3Cpath d='M12 13.172l4.95-4.95 1.414 1.414L12 16 5.636 9.636 7.05 8.222z' fill='rgba(69,70,77,1)'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  transition: all 0.2s ease;
+}
+
+.mic-mode-select:hover {
+  border-color: var(--color-accent);
+}
+
+.mic-mode-select:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(0,144,169,0.2);
+}

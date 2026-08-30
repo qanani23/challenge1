@@ -1,0 +1,457 @@
+{
+  "pbtResults": {
+    "4.1 Write property test for Prompt Registry mandatory content (Property 3)": {
+      "status": "passed",
+      "lastRunTimestamp": 1785564257597
+    },
+    "5.3 Write property test for `progressBarWidth` (Property 8)": {
+      "status": "passed",
+      "lastRunTimestamp": 1785566012350
+    },
+    "5.2 Write property test for `formatTimer` (Property 7)": {
+      "status": "passed",
+      "lastRunTimestamp": 1785566052533
+    },
+    "6.3 Write property test for card rendering completeness (Property 1)": {
+      "status": "passed",
+      "lastRunTimestamp": 1785567369963
+    },
+    "7.3 Write property test for prompt registry lookup (Property 2)": {
+      "status": "passed",
+      "lastRunTimestamp": 1785569949298
+    },
+    "8.2 Write property test for user bubble rendering invariant (Property 4)": {
+      "status": "passed",
+      "lastRunTimestamp": 1785570939913
+    },
+    "8.3 Write property test for AI bubble rendering invariant (Property 5)": {
+      "status": "passed",
+      "lastRunTimestamp": 1785570973265
+    },
+    "8.4 Write property test for status chip rendering invariant (Property 6)": {
+      "status": "passed",
+      "lastRunTimestamp": 1785570999159
+    }
+  },
+  "executionHistory": {
+    "1. Set up shared CSS design system": [
+      {
+        "executionId": "53f47242-9127-4f69-84d3-d52e6f216867",
+        "chatSessionId": "sess_4d88692d-fead-4f09-8205-5b9258220fc1",
+        "timestamp": 1785560051521
+      },
+      {
+        "executionId": "53f47242-9127-4f69-84d3-d52e6f216867",
+        "chatSessionId": "sess_4d88692d-fead-4f09-8205-5b9258220fc1",
+        "timestamp": 1785560318763
+      }
+    ],
+    "2.1 Replace `gemini-live-ephemeral-tokens-websocket/frontend/index.html`": [
+      {
+        "executionId": "28d01d67-281e-481c-8da5-09c98b899f9f",
+        "chatSessionId": "sess_28544453-731a-44ab-95b0-db88f1028c11",
+        "timestamp": 1785560454861
+      },
+      {
+        "executionId": "28d01d67-281e-481c-8da5-09c98b899f9f",
+        "chatSessionId": "sess_28544453-731a-44ab-95b0-db88f1028c11",
+        "timestamp": 1785560850367
+      }
+    ],
+    "2.2 Replace `gemini-live-genai-python-sdk/frontend/index.html`": [
+      {
+        "executionId": "28d01d67-281e-481c-8da5-09c98b899f9f",
+        "chatSessionId": "sess_28544453-731a-44ab-95b0-db88f1028c11",
+        "timestamp": 1785560456044
+      },
+      {
+        "executionId": "28d01d67-281e-481c-8da5-09c98b899f9f",
+        "chatSessionId": "sess_28544453-731a-44ab-95b0-db88f1028c11",
+        "timestamp": 1785560850703
+      }
+    ],
+    "3.1 Style the header component": [
+      {
+        "executionId": "15ced71c-6ce0-490d-849b-d444f6569612",
+        "chatSessionId": "sess_195040c4-3aa3-4dfb-876c-9381bac770ef",
+        "timestamp": 1785561018822
+      },
+      {
+        "executionId": "15ced71c-6ce0-490d-849b-d444f6569612",
+        "chatSessionId": "sess_195040c4-3aa3-4dfb-876c-9381bac770ef",
+        "timestamp": 1785561907720
+      }
+    ],
+    "3.2 Style the interview card grid and individual cards": [
+      {
+        "executionId": "15ced71c-6ce0-490d-849b-d444f6569612",
+        "chatSessionId": "sess_195040c4-3aa3-4dfb-876c-9381bac770ef",
+        "timestamp": 1785561024190
+      },
+      {
+        "executionId": "15ced71c-6ce0-490d-849b-d444f6569612",
+        "chatSessionId": "sess_195040c4-3aa3-4dfb-876c-9381bac770ef",
+        "timestamp": 1785561930207
+      }
+    ],
+    "3.3 Style the session view layout": [
+      {
+        "executionId": "15ced71c-6ce0-490d-849b-d444f6569612",
+        "chatSessionId": "sess_195040c4-3aa3-4dfb-876c-9381bac770ef",
+        "timestamp": 1785561029435
+      },
+      {
+        "executionId": "15ced71c-6ce0-490d-849b-d444f6569612",
+        "chatSessionId": "sess_195040c4-3aa3-4dfb-876c-9381bac770ef",
+        "timestamp": 1785561944080
+      }
+    ],
+    "3.4 Style the microphone button and its three state animations": [
+      {
+        "executionId": "15ced71c-6ce0-490d-849b-d444f6569612",
+        "chatSessionId": "sess_195040c4-3aa3-4dfb-876c-9381bac770ef",
+        "timestamp": 1785561034302
+      },
+      {
+        "executionId": "15ced71c-6ce0-490d-849b-d444f6569612",
+        "chatSessionId": "sess_195040c4-3aa3-4dfb-876c-9381bac770ef",
+        "timestamp": 1785561952423
+      }
+    ],
+    "3.5 Style chat bubbles, status chips, and typing indicator": [
+      {
+        "executionId": "15ced71c-6ce0-490d-849b-d444f6569612",
+        "chatSessionId": "sess_195040c4-3aa3-4dfb-876c-9381bac770ef",
+        "timestamp": 1785561040047
+      },
+      {
+        "executionId": "15ced71c-6ce0-490d-849b-d444f6569612",
+        "chatSessionId": "sess_195040c4-3aa3-4dfb-876c-9381bac770ef",
+        "timestamp": 1785561959776
+      }
+    ],
+    "3.6 Style the developer drawer": [
+      {
+        "executionId": "15ced71c-6ce0-490d-849b-d444f6569612",
+        "chatSessionId": "sess_195040c4-3aa3-4dfb-876c-9381bac770ef",
+        "timestamp": 1785561044666
+      },
+      {
+        "executionId": "15ced71c-6ce0-490d-849b-d444f6569612",
+        "chatSessionId": "sess_195040c4-3aa3-4dfb-876c-9381bac770ef",
+        "timestamp": 1785561965356
+      }
+    ],
+    "3.7 Style the connecting overlay and screen transitions": [
+      {
+        "executionId": "15ced71c-6ce0-490d-849b-d444f6569612",
+        "chatSessionId": "sess_195040c4-3aa3-4dfb-876c-9381bac770ef",
+        "timestamp": 1785561049818
+      },
+      {
+        "executionId": "15ced71c-6ce0-490d-849b-d444f6569612",
+        "chatSessionId": "sess_195040c4-3aa3-4dfb-876c-9381bac770ef",
+        "timestamp": 1785561970110
+      }
+    ],
+    "3. Implement CSS layout and component styles": [
+      {
+        "executionId": "15ced71c-6ce0-490d-849b-d444f6569612",
+        "chatSessionId": "sess_195040c4-3aa3-4dfb-876c-9381bac770ef",
+        "timestamp": 1785561970644
+      }
+    ],
+    "4. Implement `prompts.js` — Prompt Registry": [
+      {
+        "executionId": "8b15a239-6e01-43cd-974e-2c3c1dc0d02d",
+        "chatSessionId": "sess_0f29fea2-750d-46be-8647-88a3cf4d00b0",
+        "timestamp": 1785562073528
+      },
+      {
+        "executionId": "8b15a239-6e01-43cd-974e-2c3c1dc0d02d",
+        "chatSessionId": "sess_0f29fea2-750d-46be-8647-88a3cf4d00b0",
+        "timestamp": 1785562424795
+      }
+    ],
+    "4.1 Write property test for Prompt Registry mandatory content (Property 3)": [
+      {
+        "executionId": "06a21348-feb1-42dc-ad88-de09acc3706f",
+        "chatSessionId": "sess_0a186868-92cd-44d5-a4ab-eb44a804c65b",
+        "timestamp": 1785562472844
+      },
+      {
+        "executionId": "06a21348-feb1-42dc-ad88-de09acc3706f",
+        "chatSessionId": "sess_0a186868-92cd-44d5-a4ab-eb44a804c65b",
+        "timestamp": 1785564293784
+      }
+    ],
+    "5. Implement pure utility functions": [
+      {
+        "executionId": "90004e95-e1e0-46db-8d5b-ca112ce85f7b",
+        "chatSessionId": "sess_8e640341-bdd7-4407-9449-cdc2ca0d145c",
+        "timestamp": 1785565023703
+      },
+      {
+        "executionId": "90004e95-e1e0-46db-8d5b-ca112ce85f7b",
+        "chatSessionId": "sess_8e640341-bdd7-4407-9449-cdc2ca0d145c",
+        "timestamp": 1785565096465
+      }
+    ],
+    "6. Implement screen state machine and card renderer": [
+      {
+        "executionId": "7c90e79d-b216-41ab-bfda-e372946dc739",
+        "chatSessionId": "sess_8c039a07-75fb-45ce-8009-2128d5b42ba1",
+        "timestamp": 1785566166578
+      },
+      {
+        "executionId": "7c90e79d-b216-41ab-bfda-e372946dc739",
+        "chatSessionId": "sess_8c039a07-75fb-45ce-8009-2128d5b42ba1",
+        "timestamp": 1785567051506
+      }
+    ],
+    "7.1 Implement non-custom card \"Begin →\" click handler": [
+      {
+        "executionId": "4b0ea30d-0254-4624-992b-31b4bf31d720",
+        "chatSessionId": "sess_499d80a0-e3c6-4346-9de0-670d6f8e72ad",
+        "timestamp": 1785567420740
+      },
+      {
+        "executionId": "4b0ea30d-0254-4624-992b-31b4bf31d720",
+        "chatSessionId": "sess_499d80a0-e3c6-4346-9de0-670d6f8e72ad",
+        "timestamp": 1785567650215
+      }
+    ],
+    "7.2 Implement custom card inline input flow": [
+      {
+        "executionId": "bad6923d-79df-4b1d-ab61-51219f882ba0",
+        "chatSessionId": "sess_54988e68-182d-4ac8-9f03-897472a98217",
+        "timestamp": 1785567739564
+      },
+      {
+        "executionId": "bad6923d-79df-4b1d-ab61-51219f882ba0",
+        "chatSessionId": "sess_54988e68-182d-4ac8-9f03-897472a98217",
+        "timestamp": 1785568786639
+      }
+    ],
+    "7. Wire card click handlers and prompt selection": [
+      {
+        "executionId": "bad6923d-79df-4b1d-ab61-51219f882ba0",
+        "chatSessionId": "sess_54988e68-182d-4ac8-9f03-897472a98217",
+        "timestamp": 1785568787639
+      }
+    ],
+    "7.3 Write property test for prompt registry lookup (Property 2)": [
+      {
+        "executionId": "ce43a9ab-4d6c-4078-9d4f-964000b10c0e",
+        "chatSessionId": "sess_dbc7fd33-c3c7-4ddd-b087-f907add9434a",
+        "timestamp": 1785569620900
+      },
+      {
+        "executionId": "ce43a9ab-4d6c-4078-9d4f-964000b10c0e",
+        "chatSessionId": "sess_dbc7fd33-c3c7-4ddd-b087-f907add9434a",
+        "timestamp": 1785569978632
+      }
+    ],
+    "8.1 Implement `addChatBubble(text, type)` function": [
+      {
+        "executionId": "7492f897-2bec-4e8a-a13a-59655aaa9b49",
+        "chatSessionId": "sess_0112ea04-d15a-49e4-b07f-29130c084a3b",
+        "timestamp": 1785570035728
+      },
+      {
+        "executionId": "7492f897-2bec-4e8a-a13a-59655aaa9b49",
+        "chatSessionId": "sess_0112ea04-d15a-49e4-b07f-29130c084a3b",
+        "timestamp": 1785571047041
+      }
+    ],
+    "8.2 Write property test for user bubble rendering invariant (Property 4)": [
+      {
+        "executionId": "7492f897-2bec-4e8a-a13a-59655aaa9b49",
+        "chatSessionId": "sess_0112ea04-d15a-49e4-b07f-29130c084a3b",
+        "timestamp": 1785570039941
+      },
+      {
+        "executionId": "7492f897-2bec-4e8a-a13a-59655aaa9b49",
+        "chatSessionId": "sess_0112ea04-d15a-49e4-b07f-29130c084a3b",
+        "timestamp": 1785571053089
+      }
+    ],
+    "8.3 Write property test for AI bubble rendering invariant (Property 5)": [
+      {
+        "executionId": "7492f897-2bec-4e8a-a13a-59655aaa9b49",
+        "chatSessionId": "sess_0112ea04-d15a-49e4-b07f-29130c084a3b",
+        "timestamp": 1785570040742
+      },
+      {
+        "executionId": "7492f897-2bec-4e8a-a13a-59655aaa9b49",
+        "chatSessionId": "sess_0112ea04-d15a-49e4-b07f-29130c084a3b",
+        "timestamp": 1785571053624
+      }
+    ],
+    "8.4 Write property test for status chip rendering invariant (Property 6)": [
+      {
+        "executionId": "7492f897-2bec-4e8a-a13a-59655aaa9b49",
+        "chatSessionId": "sess_0112ea04-d15a-49e4-b07f-29130c084a3b",
+        "timestamp": 1785570041455
+      },
+      {
+        "executionId": "7492f897-2bec-4e8a-a13a-59655aaa9b49",
+        "chatSessionId": "sess_0112ea04-d15a-49e4-b07f-29130c084a3b",
+        "timestamp": 1785571054490
+      }
+    ],
+    "8.5 Implement typing indicator insertion and removal": [
+      {
+        "executionId": "7492f897-2bec-4e8a-a13a-59655aaa9b49",
+        "chatSessionId": "sess_0112ea04-d15a-49e4-b07f-29130c084a3b",
+        "timestamp": 1785570042333
+      },
+      {
+        "executionId": "7492f897-2bec-4e8a-a13a-59655aaa9b49",
+        "chatSessionId": "sess_0112ea04-d15a-49e4-b07f-29130c084a3b",
+        "timestamp": 1785571055557
+      }
+    ],
+    "8. Implement `addChatBubble` and transcript panel logic": [
+      {
+        "executionId": "7492f897-2bec-4e8a-a13a-59655aaa9b49",
+        "chatSessionId": "sess_0112ea04-d15a-49e4-b07f-29130c084a3b",
+        "timestamp": 1785571055897
+      }
+    ],
+    "9. Implement session timer, question counter, and progress bar": [
+      {
+        "executionId": "f403958b-e5df-468e-8f76-19564d5eb9fe",
+        "chatSessionId": "sess_2f51e9ed-059f-4e2e-bf67-ce5b7309f371",
+        "timestamp": 1785571214424
+      },
+      {
+        "executionId": "f403958b-e5df-468e-8f76-19564d5eb9fe",
+        "chatSessionId": "sess_2f51e9ed-059f-4e2e-bf67-ce5b7309f371",
+        "timestamp": 1785571677008
+      }
+    ],
+    "10. Checkpoint — Ensure all tests pass": [
+      {
+        "executionId": "5f4d3cb4-8496-4804-aeb8-a2646bd970ca",
+        "chatSessionId": "sess_2fa5c924-0c3b-467f-a391-7fe677933fb3",
+        "timestamp": 1785572055052
+      },
+      {
+        "executionId": "5f4d3cb4-8496-4804-aeb8-a2646bd970ca",
+        "chatSessionId": "sess_2fa5c924-0c3b-467f-a391-7fe677933fb3",
+        "timestamp": 1785572264894
+      }
+    ],
+    "11. Implement developer drawer toggle and session end flow": [
+      {
+        "executionId": "03ec5f4b-0875-4471-ae40-77eebfc138b1",
+        "chatSessionId": "sess_76fe617d-5412-4150-b005-1d37aa4fdd2c",
+        "timestamp": 1785572379396
+      },
+      {
+        "executionId": "03ec5f4b-0875-4471-ae40-77eebfc138b1",
+        "chatSessionId": "sess_76fe617d-5412-4150-b005-1d37aa4fdd2c",
+        "timestamp": 1785572879332
+      }
+    ],
+    "12. Implement error handling — connection failure, empty custom prompt, audio permission": [
+      {
+        "executionId": "3887a930-0950-485b-a3a9-6fdfa7c54645",
+        "chatSessionId": "sess_aa19d7c1-7f28-434c-8deb-3acc141ed8f1",
+        "timestamp": 1785572992405
+      },
+      {
+        "executionId": "3887a930-0950-485b-a3a9-6fdfa7c54645",
+        "chatSessionId": "sess_aa19d7c1-7f28-434c-8deb-3acc141ed8f1",
+        "timestamp": 1785573667764
+      }
+    ],
+    "13. Add Score Screen hook and JS comment block": [
+      {
+        "executionId": "6af74bdb-e8b5-4ad9-b2ee-7d2d3712cfb7",
+        "chatSessionId": "sess_36663173-ab8d-47c1-aaad-f4e76cec8bc4",
+        "timestamp": 1785575145512
+      },
+      {
+        "executionId": "507e3be3-bb48-4cbf-a87f-b994328fca00",
+        "chatSessionId": "sess_3bc9fc38-df15-49f9-989d-dfb0c38b1359",
+        "timestamp": 1785576408473
+      },
+      {
+        "executionId": "507e3be3-bb48-4cbf-a87f-b994328fca00",
+        "chatSessionId": "sess_3bc9fc38-df15-49f9-989d-dfb0c38b1359",
+        "timestamp": 1785576533194
+      }
+    ],
+    "11.1 Implement drawer toggle": [
+      {
+        "executionId": "dcd97b18-98f8-4aa8-a04f-cf6115e739ef",
+        "chatSessionId": "sess_36663173-ab8d-47c1-aaad-f4e76cec8bc4",
+        "timestamp": 1785576281459
+      },
+      {
+        "executionId": "dcd97b18-98f8-4aa8-a04f-cf6115e739ef",
+        "chatSessionId": "sess_36663173-ab8d-47c1-aaad-f4e76cec8bc4",
+        "timestamp": 1785576290997
+      }
+    ],
+    "11.2 Implement \"End Interview\" button handler": [
+      {
+        "executionId": "dcd97b18-98f8-4aa8-a04f-cf6115e739ef",
+        "chatSessionId": "sess_36663173-ab8d-47c1-aaad-f4e76cec8bc4",
+        "timestamp": 1785576283008
+      },
+      {
+        "executionId": "dcd97b18-98f8-4aa8-a04f-cf6115e739ef",
+        "chatSessionId": "sess_36663173-ab8d-47c1-aaad-f4e76cec8bc4",
+        "timestamp": 1785576298290
+      }
+    ],
+    "11.3 Implement session drop recovery": [
+      {
+        "executionId": "dcd97b18-98f8-4aa8-a04f-cf6115e739ef",
+        "chatSessionId": "sess_36663173-ab8d-47c1-aaad-f4e76cec8bc4",
+        "timestamp": 1785576283319
+      },
+      {
+        "executionId": "dcd97b18-98f8-4aa8-a04f-cf6115e739ef",
+        "chatSessionId": "sess_36663173-ab8d-47c1-aaad-f4e76cec8bc4",
+        "timestamp": 1785576304153
+      }
+    ],
+    "11.4 Write unit tests for screen transitions and drawer toggle": [
+      {
+        "executionId": "dcd97b18-98f8-4aa8-a04f-cf6115e739ef",
+        "chatSessionId": "sess_36663173-ab8d-47c1-aaad-f4e76cec8bc4",
+        "timestamp": 1785576284413
+      }
+    ],
+    "15. Final checkpoint — Ensure all tests pass": [
+      {
+        "executionId": "dcd97b18-98f8-4aa8-a04f-cf6115e739ef",
+        "chatSessionId": "sess_36663173-ab8d-47c1-aaad-f4e76cec8bc4",
+        "timestamp": 1785576284910
+      }
+    ],
+    "14.1 Write smoke tests for DOM structure invariants": [
+      {
+        "executionId": "ba0d8832-6b13-48f2-8f5a-2601d048fdea",
+        "chatSessionId": "sess_f6b0519c-bbfe-4f08-9e55-beb3054fec52",
+        "timestamp": 1785576605298
+      },
+      {
+        "executionId": "ba0d8832-6b13-48f2-8f5a-2601d048fdea",
+        "chatSessionId": "sess_f6b0519c-bbfe-4f08-9e55-beb3054fec52",
+        "timestamp": 1785577297214
+      }
+    ],
+    "14. Smoke tests and structural verification": [
+      {
+        "executionId": "ba0d8832-6b13-48f2-8f5a-2601d048fdea",
+        "chatSessionId": "sess_f6b0519c-bbfe-4f08-9e55-beb3054fec52",
+        "timestamp": 1785577299639
+      }
+    ]
+  }
+}

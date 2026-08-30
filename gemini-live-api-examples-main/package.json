@@ -1,0 +1,16 @@
+{
+  "name": "interview-ai-ui-redesign-tests",
+  "version": "1.0.0",
+  "description": "Property-based and unit tests for the InterviewAI UI redesign",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "fast-check": "3.22.0",
+    "happy-dom": "^20.11.1",
+    "vitest": "2.1.9"
+  }
+}

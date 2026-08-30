@@ -1,0 +1,206 @@
+/* Welcome Screen Styles */
+.welcome-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem var(--space-4);
+  background-color: var(--color-bg);
+}
+
+.welcome-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 42rem; /* max-w-2xl */
+  text-align: center;
+  width: 100%;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-icon-box {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 1rem;
+  background-color: var(--color-surface-container-high, #e6e8ea);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0px 4px 20px rgba(15, 23, 42, 0.04);
+  margin-bottom: 1rem;
+}
+
+.icon-large {
+  font-size: 36px;
+  color: var(--color-primary);
+}
+
+.welcome-hero-title {
+  font-family: var(--font-display-lg, 'Inter', sans-serif);
+  font-size: 48px;
+  line-height: 56px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-on-background);
+  margin-bottom: 1rem;
+}
+
+.welcome-hero-subtitle {
+  font-family: var(--font-body-lg, 'Inter', sans-serif);
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--color-on-surface-variant);
+  max-width: 32rem; /* max-w-lg */
+  margin-bottom: 2rem;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+@media (min-width: 640px) {
+  .welcome-actions {
+    flex-direction: row;
+    width: auto;
+  }
+}
+
+.welcome-btn {
+  padding: 1rem 2rem;
+  border-radius: 0.5rem;
+  font-family: var(--font-label-md, 'JetBrains Mono', monospace);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: opacity 0.2s, background-color 0.2s, transform 0.2s;
+  border: none;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: 0px 4px 20px rgba(15, 23, 42, 0.04);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-outline-variant, #c6c6cd);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-surface-container-low, #f2f4f6);
+}
+
+.group-hover-translate {
+  transition: transform 0.2s;
+}
+
+.btn-primary:hover .group-hover-translate {
+  transform: translateX(4px);
+}
+
+.icon-small {
+  font-size: 18px;
+}
+
+.welcome-hero-image-container {
+  width: 100%;
+  max-width: 48rem; /* max-w-3xl */
+  aspect-ratio: 16/9;
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0px 4px 20px rgba(15, 23, 42, 0.04);
+}
+
+.welcome-hero-image-placeholder {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-surface-container-highest, #e0e3e5);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.welcome-hero-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.welcome-hero-overlay {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  height: 4rem;
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.overlay-icon {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-on-primary);
+}
+
+.overlay-bars {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bar {
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-surface-container-high, #e6e8ea);
+}
+
+.bar-short {
+  width: 33%;
+}
+
+.bar-long {
+  width: 50%;
+}

@@ -1,0 +1,139 @@
+<div class="profile-screen-wrapper">
+  
+  <!-- Header -->
+  <header class="app-header profile-header-override">
+    <div class="header-brand">
+      <h1 class="brand-title" style="color: var(--color-primary)">Profile</h1>
+    </div>
+    <div class="header-actions">
+      <!-- Profile placeholder icon for now -->
+      <div class="insight-avatars" style="margin: 0; width: 32px; height: 32px; flex-shrink: 0;">
+        <img alt="Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNzoVbmg1clBmCcleZO-zfosT_xzE8Jl_2fhDmNK_AzHQE-mXEKjy9krFIoKtJS5Fd13OKYi17eLjfP8Hh2Rka5tdY52fr7LpgplqtFEi6EGTtALAAQmre72oC3uGoGyDCOn4K3EpRG6yFD1xszkTB9DKjvKbMlzDnhDd6YBrz5a42I4cKc1kejJAv1Rzakizxp-Qr3kg9eL3uZ6LhaHhirzqZk3D9phKvDsY5V7D3VHr_dpTbkIwkaw" class="insight-avatar-img"/>
+      </div>
+    </div>
+  </header>
+
+  <main class="profile-main-content">
+    
+    <!-- Profile Header Section -->
+    <div class="profile-hero-section">
+      <div class="profile-avatar-container">
+        <img class="profile-avatar-img" alt="Alex Chen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCPpjIFCK-7iiHOH1tNUUcrLZ33L-t0CWNSs4hsJFwg79lrDM-PLtkZ5h0yaxrz124nS8x5TRHP68EESeNxiN0sTpH_-1NQYZ_knVvKwxnR88mFn79r5EMBwB9Xpuul-6bsNTsSAh8d0VEqZ7R5BY2DHCnwemUGK71LUI_yQDfBoxoQICFlkPQXEcZeAzwoc459fq9PcUocEZmHb-YpirrQTOE9EbcFUwYRSBkndIuNaKRkVNK1eIoIA"/>
+        <button class="profile-avatar-edit-btn">
+          <span class="material-symbols-outlined">edit</span>
+        </button>
+      </div>
+      <h1 class="profile-name">Alex Chen</h1>
+      <p class="profile-target-role" id="profile-current-target">
+        <span class="profile-status-dot"></span>
+        Targeting: Senior Product Designer
+      </p>
+    </div>
+
+
+
+    <!-- Learning Goals -->
+    <div class="profile-card">
+      <div class="profile-card-header">
+        <h2 class="profile-card-title">Learning Goals</h2>
+        <span class="profile-goals-count">2/3 Completed</span>
+      </div>
+      
+      <div class="profile-goals-list">
+        
+        <!-- Goal 1 -->
+        <label class="profile-goal-item">
+          <div class="profile-goal-checkbox-wrapper">
+            <input type="checkbox" class="profile-goal-input" data-goal-id="goal-1" checked />
+            <div class="profile-goal-checkbox">
+              <span class="material-symbols-outlined check-icon" style="font-variation-settings: 'FILL' 1;">check</span>
+            </div>
+          </div>
+          <div class="profile-goal-text">
+            <span class="profile-goal-title">Improve Technical Clarity</span>
+            <span class="profile-goal-desc">Focus on system design explanation</span>
+          </div>
+        </label>
+        
+        <!-- Goal 2 -->
+        <label class="profile-goal-item">
+          <div class="profile-goal-checkbox-wrapper">
+            <input type="checkbox" class="profile-goal-input" data-goal-id="goal-2" checked />
+            <div class="profile-goal-checkbox">
+              <span class="material-symbols-outlined check-icon" style="font-variation-settings: 'FILL' 1;">check</span>
+            </div>
+          </div>
+          <div class="profile-goal-text">
+            <span class="profile-goal-title">Master Behavioral Questions</span>
+            <span class="profile-goal-desc">STAR method structuring</span>
+          </div>
+        </label>
+        
+        <!-- Goal 3 -->
+        <label class="profile-goal-item goal-up-next">
+          <div class="profile-goal-checkbox-wrapper">
+            <input type="checkbox" class="profile-goal-input" data-goal-id="goal-3" />
+            <div class="profile-goal-checkbox">
+              <span class="material-symbols-outlined check-icon" style="font-variation-settings: 'FILL' 1;">check</span>
+            </div>
+          </div>
+          <div class="profile-goal-text">
+            <span class="profile-goal-title">Refine Salary Negotiation</span>
+            <span class="profile-goal-desc desc-highlight">Up next</span>
+          </div>
+        </label>
+
+      </div>
+    </div>
+
+    <!-- Settings & Reminders -->
+    <div class="profile-card">
+      <h2 class="profile-card-title" style="margin-bottom: 0.5rem;">Preferences</h2>
+      <div class="profile-preference-row">
+        <div class="profile-preference-info">
+          <div class="profile-preference-icon">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+          </div>
+          <div>
+            <h3 class="profile-preference-title">Practice Reminders</h3>
+            <p class="profile-preference-desc">Daily nudge to keep up the momentum</p>
+          </div>
+        </div>
+        
+        <!-- iOS Style Toggle -->
+        <label class="profile-toggle">
+          <input type="checkbox" class="profile-toggle-input" checked id="practice-reminder-toggle" />
+          <div class="profile-toggle-switch"></div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Logout Action -->
+    <div class="profile-logout-section">
+      <button class="profile-logout-btn" id="profile-sign-out-btn">
+        <span class="material-symbols-outlined logout-icon">logout</span>
+        Sign Out
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="nav-container">
+      <a href="#dashboard" class="nav-item">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span class="nav-label">Home</span>
+      </a>
+      <a href="#history" class="nav-item">
+        <span class="material-symbols-outlined">history</span>
+        <span class="nav-label">History</span>
+      </a>
+      <a href="#profile" class="nav-item active">
+        <span class="material-symbols-outlined">account_circle</span>
+        <span class="nav-label">Profile</span>
+      </a>
+    </div>
+  </nav>
+
+</div>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InterviewAI</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       APPLICATION HEADER  (always visible)
+  ════════════════════════════════════════════ -->
+  <header class="app-header">
+    <h1 class="brand-title">InterviewAI</h1>
+    <p class="brand-subtitle">Practice realistic AI voice interviews.</p>
+    <button class="settings-toggle" id="settingsToggle">&#9881; Settings</button>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       SELECTION SCREEN  (default view)
+  ════════════════════════════════════════════ -->
+  <section id="selection-screen">
+    <div id="card-grid"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       CONNECTING OVERLAY  (transient)
+  ════════════════════════════════════════════ -->
+  <section id="connecting-overlay" class="hidden">
+    <div class="connecting-content">
+      <div class="connecting-spinner"></div>
+      <p class="connecting-message">Connecting to your interviewer&hellip;</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SESSION VIEW  (active interview)
+  ════════════════════════════════════════════ -->
+  <section id="session-view" class="hidden">
+    <div class="session-header">
+      <span id="session-timer">00:00</span>
+      <span id="question-counter">Question 1 / 10</span>
+      <button id="end-interview-btn">End Interview</button>
+    </div>
+
+    <div class="progress-bar-track">
+      <div id="progress-bar-fill"></div>
+    </div>
+
+    <button id="mic-btn" class="mic-idle">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </button>
+
+    <div id="transcript-panel"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SCORE SCREEN PLACEHOLDER  (future feature)
+  ════════════════════════════════════════════ -->
+  <div id="score-screen" style="display:none">
+    <div id="score-overall"></div>
+    <div id="score-stars-communication"></div>
+    <div id="score-stars-confidence"></div>
+    <div id="score-stars-technical"></div>
+    <div id="score-stars-professionalism"></div>
+    <div id="score-suggestions"></div>
+    <button id="score-new-interview-btn">Start New Interview</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       DEVELOPER DRAWER
+       All legacy IDs are real, functional form
+       elements — required by gemini-client.js,
+       media-handler.js, and main.js.
+  ════════════════════════════════════════════ -->
+  <aside id="developer-drawer" class="drawer">
+    <div class="drawer-inner">
+      <h2 class="drawer-title">Developer Settings</h2>
+
+      <!-- ── Connection ─────────────────────── -->
+      <section class="drawer-group">
+        <h3 class="drawer-group-title">Connection</h3>
+
+        <!-- Legacy ID: status (SDK-specific) -->
+        <div id="status" class="status disconnected">Disconnected</div>
+
+        <!-- Legacy ID: connectionStatus -->
+        <div id="connectionStatus" class="drawer-field">Not connected</div>
+
+        <div class="drawer-field">
+          <label for="model">Model ID</label>
+          <input type="text" id="model" value="gemini-2.0-flash-live-001"
+            placeholder="Enter model ID" />
+        </div>
+
+        <div class="drawer-field drawer-actions">
+          <!-- Legacy IDs: connectBtn, disconnectBtn -->
+          <button id="connectBtn" class="drawer-btn">Connect</button>
+          <button id="disconnectBtn" class="drawer-btn drawer-btn--danger">Disconnect</button>
+        </div>
+
+        <!-- Legacy IDs: setupJsonSection, setupJsonDisplay -->
+        <details id="setupJsonSection" style="display:none">
+          <summary>Setup Message JSON</summary>
+          <pre id="setupJsonDisplay"></pre>
+        </details>
+      </section>
+
+      <!-- ── Gemini Behaviour ───────────────── -->
+      <section class="drawer-group">
+        <h3 class="drawer-group-title">Gemini Behaviour</h3>
+
+        <!-- Legacy ID: systemInstructions -->
+        <div class="drawer-field">
+          <label for="systemInstructions">System Instructions</label>
+          <textarea id="systemInstructions" rows="4">You are a helpful assistant. Be concise and friendly.</textarea>
+        </div>
+
+        <!-- Legacy ID: voiceSelect -->
+        <div class="drawer-field">
+          <label for="voiceSelect">Voice</label>
+          <select id="voiceSelect">
+            <option value="Puck">Puck (Default)</option>
+            <option value="Charon">Charon</option>
+            <option value="Kore">Kore</option>
+            <option value="Fenrir">Fenrir</option>
+            <option value="Aoede">Aoede</option>
+          </select>
+        </div>
+
+        <!-- Legacy IDs: temperature, temperatureValue -->
+        <div class="drawer-field">
+          <label for="temperature">Temperature: <span id="temperatureValue">1.0</span></label>
+          <input type="range" id="temperature" min="0.1" max="2.0" step="0.1" value="1.0" />
+        </div>
+
+        <!-- Legacy ID: enableGrounding -->
+        <div class="drawer-field drawer-checkbox">
+          <input type="checkbox" id="enableGrounding" />
+          <label for="enableGrounding">Enable Google grounding</label>
+        </div>
+      </section>
+
+      <!-- ── Custom Tools ───────────────────── -->
+      <section class="drawer-group">
+        <h3 class="drawer-group-title">Custom Tools</h3>
+
+        <!-- Legacy ID: enableAlertTool -->
+        <div class="drawer-field drawer-checkbox">
+          <input type="checkbox" id="enableAlertTool" checked />
+          <label for="enableAlertTool">Show Alert Box</label>
+        </div>
+
+        <!-- Legacy ID: enableCssStyleTool -->
+        <div class="drawer-field drawer-checkbox">
+          <input type="checkbox" id="enableCssStyleTool" checked />
+          <label for="enableCssStyleTool">Add CSS Style</label>
+        </div>
+      </section>
+
+      <!-- ── Transcription ──────────────────── -->
+      <section class="drawer-group">
+        <h3 class="drawer-group-title">Transcription</h3>
+
+        <!-- Legacy ID: enableInputTranscription -->
+        <div class="drawer-field drawer-checkbox">
+          <input type="checkbox" id="enableInputTranscription" checked />
+          <label for="enableInputTranscription">Enable input transcription (your speech)</label>
+        </div>
+
+        <!-- Legacy ID: enableOutputTranscription -->
+        <div class="drawer-field drawer-checkbox">
+          <input type="checkbox" id="enableOutputTranscription" checked />
+          <label for="enableOutputTranscription">Enable output transcription (Gemini responses)</label>
+        </div>
+      </section>
+
+      <!-- ── Activity Detection ─────────────── -->
+      <section class="drawer-group">
+        <h3 class="drawer-group-title">Activity Detection</h3>
+
+        <!-- Legacy ID: disableActivityDetection -->
+        <div class="drawer-field drawer-checkbox">
+          <input type="checkbox" id="disableActivityDetection" />
+          <label for="disableActivityDetection">Disable automatic activity detection</label>
+        </div>
+
+        <!-- Legacy ID: silenceDuration -->
+        <div class="drawer-field">
+          <label for="silenceDuration">Silence duration (ms)</label>
+          <input type="number" id="silenceDuration" value="500" min="500" max="10000" step="100" />
+        </div>
+
+        <!-- Legacy ID: prefixPadding -->
+        <div class="drawer-field">
+          <label for="prefixPadding">Prefix padding (ms)</label>
+          <input type="number" id="prefixPadding" value="500" min="0" max="2000" step="100" />
+        </div>
+
+        <!-- Legacy ID: endSpeechSensitivity -->
+        <div class="drawer-field">
+          <label for="endSpeechSensitivity">End-of-speech sensitivity</label>
+          <select id="endSpeechSensitivity">
+            <option value="END_SENSITIVITY_UNSPECIFIED" selected>Default</option>
+            <option value="END_SENSITIVITY_HIGH">High (quicker cutoff)</option>
+            <option value="END_SENSITIVITY_LOW">Low (longer wait)</option>
+          </select>
+        </div>
+
+        <!-- Legacy ID: startSpeechSensitivity -->
+        <div class="drawer-field">
+          <label for="startSpeechSensitivity">Start-of-speech sensitivity</label>
+          <select id="startSpeechSensitivity">
+            <option value="START_SENSITIVITY_UNSPECIFIED" selected>Default</option>
+            <option value="START_SENSITIVITY_HIGH">High (quicker detection)</option>
+            <option value="START_SENSITIVITY_LOW">Low (more filtering)</option>
+          </select>
+        </div>
+
+        <!-- Legacy ID: activityHandling -->
+        <div class="drawer-field">
+          <label for="activityHandling">Activity Handling</label>
+          <select id="activityHandling">
+            <option value="ACTIVITY_HANDLING_UNSPECIFIED" selected>Default (Interrupts)</option>
+            <option value="START_OF_ACTIVITY_INTERRUPTS">Interrupt (Barge-in)</option>
+            <option value="NO_INTERRUPTION">No Interruption</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- ── Media Streaming ────────────────── -->
+      <section class="drawer-group">
+        <h3 class="drawer-group-title">Media Streaming</h3>
+
+        <!-- Legacy ID: micSelect -->
+        <div class="drawer-field">
+          <label for="micSelect">Microphone</label>
+          <select id="micSelect">
+            <option value="">Default Microphone</option>
+          </select>
+        </div>
+
+        <!-- Legacy ID: cameraSelect -->
+        <div class="drawer-field">
+          <label for="cameraSelect">Camera</label>
+          <select id="cameraSelect">
+            <option value="">Default Camera</option>
+          </select>
+        </div>
+
+        <!-- Legacy IDs: startAudioBtn, micBtn, cameraBtn, screenBtn -->
+        <div class="drawer-field drawer-actions">
+          <button id="startAudioBtn" class="drawer-btn">Start Audio</button>
+          <button id="micBtn" class="drawer-btn icon-btn">Start Mic</button>
+          <button id="cameraBtn" class="drawer-btn icon-btn">Start Camera</button>
+          <button id="screenBtn" class="drawer-btn icon-btn">Share Screen</button>
+        </div>
+
+        <!-- Legacy IDs: volume, volumeValue -->
+        <div class="drawer-field">
+          <label for="volume">Output volume: <span id="volumeValue">80%</span></label>
+          <input type="range" id="volume" min="0" max="100" value="80" />
+        </div>
+
+        <!-- Hidden video elements used by media-handler.js -->
+        <video id="video-preview" autoplay playsinline muted style="display:none;max-width:100%"></video>
+        <canvas id="video-canvas" style="display:none"></canvas>
+      </section>
+
+      <!-- ── Chat (SDK-specific) ────────────── -->
+      <section class="drawer-group">
+        <h3 class="drawer-group-title">Chat</h3>
+
+        <!-- Legacy ID: chatContainer -->
+        <div id="chatContainer" class="drawer-chat-container">
+          <div>Connect to Gemini to start chatting</div>
+        </div>
+
+        <!-- Legacy ID: chat-log (SDK-specific) -->
+        <div class="drawer-chat-container" id="chat-log"></div>
+
+        <!-- Legacy IDs: textInput, sendBtn (SDK-specific) -->
+        <div class="drawer-field drawer-actions">
+          <input type="text" id="textInput" placeholder="Type a message&hellip;" autocomplete="off" />
+          <button id="sendBtn" class="drawer-btn">Send</button>
+        </div>
+      </section>
+
+      <!-- ── Debug ──────────────────────────── -->
+      <section class="drawer-group">
+        <h3 class="drawer-group-title">Debug</h3>
+
+        <!-- Legacy ID: debugInfo -->
+        <pre id="debugInfo" class="drawer-debug">Ready to connect&hellip;</pre>
+      </section>
+
+    </div><!-- /.drawer-inner -->
+  </aside>
+
+  <!-- ═══════════════════════════════════════════
+       SCRIPTS  (load order required)
+  ════════════════════════════════════════════ -->
+  <script src="/static/prompts.js"></script>
+  <script src="/static/gemini-client.js"></script>
+  <script src="/static/media-handler.js"></script>
+  <script src="/static/main.js"></script>
+
+</body>
+
+</html>

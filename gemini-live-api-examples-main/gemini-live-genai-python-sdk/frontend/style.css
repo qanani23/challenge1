@@ -1,0 +1,833 @@
+/* ============================================================
+   InterviewAI — Shared Design System
+   Satisfies Requirements 1.1 – 1.8
+   ============================================================ */
+
+/* ── CSS Custom Properties ────────────────────────────────── */
+:root {
+  /* Colors */
+  --color-bg:          #0a0a0a;
+  --color-surface:     rgba(255, 255, 255, 0.05);
+  --color-border:      rgba(255, 255, 255, 0.08);
+  --color-accent:      #3b82f6;
+  --color-accent-dark: #1d4ed8;
+  --color-text:        #f1f5f9;
+  --color-text-muted:  #94a3b8;
+  --color-danger:      #ef4444;
+  --color-ai-bubble:   #1e293b;
+
+  /* Spacing scale (8px base) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+
+  /* Radius */
+  --radius-card:   16px;
+  --radius-btn:    12px;
+  --radius-bubble: 18px;
+
+  /* Glass effect */
+  --glass-bg:     rgba(255, 255, 255, 0.05);
+  --glass-blur:   blur(12px);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ── Box-sizing reset ─────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ── Base / body ──────────────────────────────────────────── */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  /* Req 1.7: no horizontal scrolling */
+  overflow-x: hidden;
+}
+
+/* ── Utility: hidden (used by screen state machine) ──────── */
+.hidden {
+  display: none !important;
+}
+
+/* ── Glassmorphism surface ────────────────────────────────── */
+/* Req 1.4, 1.5 */
+.glass-surface {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  border-radius: var(--radius-card);
+}
+
+/* ── Responsive card grid ─────────────────────────────────── */
+/* Req 1.6, 1.7, 1.8, 3.3 */
+.card-grid,
+#card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-3);
+  width: 100%;
+}
+
+/* Below 1024 px → two columns (Req 1.8) */
+@media (max-width: 1024px) {
+  .card-grid,
+  #card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Below 600 px → single column */
+@media (max-width: 600px) {
+  .card-grid,
+  #card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Custom scrollbar (WebKit) ────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-dark);
+}
+
+/* ============================================================
+   InterviewAI — Component Styles (Task 3)
+   Subtasks 3.1 – 3.7 + Responsive breakpoints
+   ============================================================ */
+
+/* ── Header ─────────────────────────────────────────────── */
+.app-header {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-4) var(--space-3);
+  text-align: center;
+}
+
+.brand-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 var(--space-1) 0;
+  letter-spacing: -0.02em;
+}
+
+.brand-subtitle {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+#settingsToggle {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  background: var(--color-surface);
+  border: var(--glass-border);
+  color: var(--color-text-muted);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+#settingsToggle:hover {
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ── Card Grid ───────────────────────────────────────────── */
+#card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-3);
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── Interview Card ──────────────────────────────────────── */
+.interview-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.interview-card:hover {
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.15);
+  transform: translateY(-2px);
+}
+
+.card-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.card-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.card-description {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin: 0;
+  flex: 1;
+}
+
+.card-duration {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+.card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--color-accent);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: var(--space-1) var(--space-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 0.2s ease;
+}
+
+.card-cta:hover {
+  background: var(--color-accent-dark);
+}
+
+/* ── Session View ────────────────────────────────────────── */
+#session-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.session-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: var(--space-2);
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-2) var(--space-3);
+}
+
+#session-timer {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+  min-width: 4ch;
+}
+
+#question-counter {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+#end-interview-btn {
+  background: transparent;
+  border: 1px solid var(--color-danger);
+  color: var(--color-danger);
+  border-radius: var(--radius-btn);
+  padding: calc(var(--space-1) / 2) var(--space-2);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+#end-interview-btn:hover {
+  background: var(--color-danger);
+  color: #ffffff;
+}
+
+/* Progress bar */
+.progress-bar-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#progress-bar-fill {
+  height: 100%;
+  background: var(--color-accent);
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+/* Transcript panel */
+#transcript-panel {
+  width: 100%;
+  max-height: 400px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  border-radius: var(--radius-card);
+  scroll-behavior: smooth;
+}
+
+#transcript-panel::-webkit-scrollbar {
+  width: 4px;
+}
+
+#transcript-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#transcript-panel::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+/* Session footer (text input row) */
+.session-footer {
+  width: 100%;
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.session-footer input[type="text"] {
+  flex: 1;
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  border-radius: var(--radius-btn);
+  color: var(--color-text);
+  padding: var(--space-1) var(--space-2);
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.session-footer input[type="text"]:focus {
+  border-color: var(--color-accent);
+}
+
+.session-footer button {
+  background: var(--color-accent);
+  border: none;
+  border-radius: var(--radius-btn);
+  color: #ffffff;
+  padding: var(--space-1) var(--space-2);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.session-footer button:hover {
+  background: var(--color-accent-dark);
+}
+
+/* ── Microphone Button ───────────────────────────────────── */
+#mic-btn {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  outline: none;
+  flex-shrink: 0;
+}
+
+#mic-btn:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* Idle state */
+#mic-btn.mic-idle {
+  background: #374151;
+  box-shadow: none;
+}
+
+/* Listening state */
+#mic-btn.mic-listening {
+  background: var(--color-accent);
+  box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.6);
+}
+
+#mic-btn.mic-listening::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* AI speaking state */
+#mic-btn.mic-ai-speaking {
+  background: var(--color-accent);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+/* Hide the icon text when in ai-speaking mode */
+#mic-btn.mic-ai-speaking > :not(.eq-bar) {
+  display: none;
+}
+
+.eq-bar {
+  display: block;
+  width: 4px;
+  background: #ffffff;
+  border-radius: 2px;
+  height: 20px;
+  animation: equalizer-bars 0.8s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+}
+
+.eq-bar:nth-child(1) { animation-delay: 0s;    height: 12px; }
+.eq-bar:nth-child(2) { animation-delay: 0.15s; height: 20px; }
+.eq-bar:nth-child(3) { animation-delay: 0.3s;  height: 14px; }
+
+@keyframes equalizer-bars {
+  0%   { transform: scaleY(0.3); }
+  100% { transform: scaleY(1.2); }
+}
+
+/* ── Chat Bubbles ────────────────────────────────────────── */
+.bubble {
+  border-radius: var(--radius-bubble);
+  padding: var(--space-1) var(--space-2);
+  max-width: 75%;
+  color: #ffffff;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  word-break: break-word;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bubble--user {
+  align-self: flex-end;
+  background: var(--color-accent);
+  border-bottom-right-radius: 4px;
+}
+
+.bubble--ai {
+  align-self: flex-start;
+  background: var(--color-ai-bubble);
+  border-bottom-left-radius: 4px;
+}
+
+.bubble__timestamp {
+  font-size: 0.7rem;
+  opacity: 0.6;
+  align-self: flex-end;
+  white-space: nowrap;
+}
+
+/* Status chip */
+.status-chip {
+  align-self: center;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  padding: 2px var(--space-2);
+  text-align: center;
+  opacity: 0.8;
+}
+
+/* Typing indicator */
+#typing-indicator {
+  align-self: flex-start;
+}
+
+#typing-indicator .dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--color-text-muted);
+  border-radius: 50%;
+  margin: 0 2px;
+  animation: dot-bounce 1.2s ease-in-out infinite;
+}
+
+#typing-indicator .dot:nth-child(1) { animation-delay: 0s; }
+#typing-indicator .dot:nth-child(2) { animation-delay: 0.2s; }
+#typing-indicator .dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dot-bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30%           { transform: translateY(-8px); }
+}
+
+/* ── Developer Drawer ────────────────────────────────────── */
+#developer-drawer {
+  position: fixed;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 360px;
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+  background: #111827;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 1000;
+  overflow-y: auto;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+#developer-drawer::-webkit-scrollbar {
+  width: 4px;
+}
+
+#developer-drawer::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+.drawer--open {
+  transform: translateX(0) !important;
+}
+
+/* Drawer heading */
+#developer-drawer h2,
+#developer-drawer h3 {
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+
+/* Labels */
+#developer-drawer label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+/* Text inputs and textareas */
+#developer-drawer input[type="text"],
+#developer-drawer input[type="password"],
+#developer-drawer textarea,
+#developer-drawer select {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: var(--color-text);
+  padding: var(--space-1) var(--space-2);
+  font-size: 0.8rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+#developer-drawer input[type="text"]:focus,
+#developer-drawer input[type="password"]:focus,
+#developer-drawer textarea:focus,
+#developer-drawer select:focus {
+  border-color: var(--color-accent);
+}
+
+#developer-drawer textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+}
+
+#developer-drawer select {
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Range sliders */
+#developer-drawer input[type="range"] {
+  width: 100%;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* Checkboxes */
+#developer-drawer input[type="checkbox"] {
+  accent-color: var(--color-accent);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+/* Buttons inside drawer */
+#developer-drawer button {
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  color: var(--color-text);
+  border-radius: 8px;
+  padding: var(--space-1) var(--space-2);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#developer-drawer button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Drawer form groups */
+.drawer-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* Debug/log panel */
+#debugInfo {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: var(--space-1);
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  font-family: monospace;
+  max-height: 150px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* ── Screen Transitions ──────────────────────────────────── */
+section,
+#connecting-overlay {
+  transition: opacity 0.25s ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ── Connecting Overlay ──────────────────────────────────── */
+#connecting-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  z-index: 500;
+}
+
+#connecting-overlay p {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+}
+
+/* Spinner */
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Pulse text fallback */
+.connecting-pulse {
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: 500;
+  animation: text-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes text-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  #card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .brand-title {
+    font-size: 1.75rem;
+  }
+
+  #developer-drawer {
+    width: 100%;
+  }
+
+  #session-view {
+    padding: var(--space-2);
+  }
+
+  .bubble {
+    max-width: 90%;
+  }
+}
+
+/* ── Custom Card Inline Input Flow (Task 7.2) ────────────── */
+/* Req 3.7: inline text input inserted on custom card Begin click */
+.custom-input-area {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.custom-role-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-btn);
+  color: var(--color-text);
+  padding: var(--space-1) var(--space-2);
+  font-size: 0.875rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-role-input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+}
+
+.custom-confirm-btn {
+  align-self: flex-start;
+  background: var(--color-accent);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: var(--space-1) var(--space-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.custom-confirm-btn:hover {
+  background: var(--color-accent-dark);
+}
+
+.custom-input-error {
+  font-size: 0.75rem;
+  color: var(--color-danger);
+  min-height: 1em;
+}
+
+/* ── Connection Error Message (Task 12.1) ────────────────── */
+/* Req 3.8: inline error appended to selection screen on connect failure */
+.connection-error {
+  margin: var(--space-2) auto 0;
+  max-width: 480px;
+  padding: var(--space-1) var(--space-2);
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: var(--radius-btn);
+  color: var(--color-danger);
+  font-size: 0.875rem;
+  text-align: center;
+  animation: fade-in 0.2s ease;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

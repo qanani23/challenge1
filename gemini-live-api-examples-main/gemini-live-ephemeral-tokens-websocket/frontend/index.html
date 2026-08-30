@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blen AI — Voice-Powered Form Assistant for Ethiopia</title>
+  <meta name="description" content="AI-powered voice assistant that helps people fill out forms through natural conversation in Amharic and English." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="src/styles/global.css?v=3" />
+</head>
+
+<body>
+
+  <div class="app-container">
+
+    <!-- ===================== APP HEADER ===================== -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="brand-logo">🇪🇹</div>
+        <div>
+          <h1 class="brand-title">Blen AI</h1>
+          <p class="brand-subtitle">Voice-powered form assistant</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="admin-toggle" id="adminToggle">
+          <span class="material-symbols-outlined" style="font-size:1rem; vertical-align:middle;">admin_panel_settings</span>
+          Admin
+        </button>
+        <button class="settings-toggle" id="settingsToggle">⚙ Settings</button>
+      </div>
+    </header>
+
+    <!-- ===================== LEFT PANEL — Form ===================== -->
+    <section class="form-panel" id="form-panel">
+
+      <div class="form-header">
+        <h2>Registration Form</h2>
+        <p class="form-header-amharic">የምዝገባ ቅጽ</p>
+        <p>The AI assistant will fill this form for you as you speak. Just answer the questions!</p>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="form-progress">
+        <div class="form-progress-bar">
+          <div class="form-progress-fill" id="form-progress-fill"></div>
+        </div>
+        <div class="form-progress-text" id="form-progress-text">0 of 11 fields</div>
+      </div>
+
+      <!-- Dynamic Registration Form — rendered from admin config -->
+      <form id="registration-form" autocomplete="off">
+        <!-- Fields are dynamically rendered by renderFormFields() -->
+      </form>
+
+      <!-- Success Overlay (shown after form submission) -->
+      <div class="form-success" id="form-success">
+        <div class="form-success-icon">✓</div>
+        <h3>Form Complete!</h3>
+        <p>Your registration form has been filled successfully. Thank you for using Blen AI.</p>
+      </div>
+
+    </section>
+
+    <!-- ===================== RIGHT PANEL — AI Assistant ===================== -->
+    <section class="ai-panel" id="ai-panel">
+
+      <!-- AI Header -->
+      <div class="ai-header">
+        <div class="ai-identity">
+          <div class="ai-avatar" id="ai-avatar">B</div>
+          <div>
+            <div class="ai-name">Blen AI Assistant</div>
+            <div class="ai-status">
+              <span class="ai-status-dot" id="ai-status-dot"></span>
+              <span id="ai-status-text">Ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Start Area (shown before session begins) -->
+      <div class="ai-start-area" id="start-area">
+        <div class="start-illustration">🎙️</div>
+        <div class="start-text">
+          <h3>Ready to Help You</h3>
+          <p>Click the button below to start a voice conversation. The AI will ask you questions and fill the form for you automatically.</p>
+        </div>
+        <button class="start-btn" id="start-btn">
+          <span class="material-symbols-outlined">mic</span>
+          Start Conversation
+        </button>
+        <div class="connecting-state" id="connecting-state">
+          <div class="connecting-spinner"></div>
+          <p class="connecting-text">Connecting to AI assistant…</p>
+        </div>
+      </div>
+
+      <!-- Session Area (shown during active session) -->
+      <div class="hidden" id="session-area" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
+
+        <!-- Voice Visualizer -->
+        <div class="voice-visualizer" id="voice-visualizer">
+          <div class="voice-bar"></div>
+          <div class="voice-bar"></div>
+          <div class="voice-bar"></div>
+          <div class="voice-bar"></div>
+          <div class="voice-bar"></div>
+          <div class="voice-bar"></div>
+          <div class="voice-bar"></div>
+          <div class="voice-bar"></div>
+        </div>
+
+        <!-- Conversation Status -->
+        <div class="conversation-status">
+          <span class="status-text" id="conversation-status-text">Listening…</span>
+        </div>
+
+        <!-- Transcript / Chat Panel -->
+        <div class="transcript-panel" id="transcript-panel"></div>
+
+        <!-- End Session -->
+        <div class="end-session-area visible" id="end-session-area">
+          <button class="end-session-btn" id="end-session-btn">
+            <span class="material-symbols-outlined" style="font-size:1rem; vertical-align:middle; margin-right:4px;">call_end</span>
+            End Conversation
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </div><!-- /.app-container -->
+
+  <!-- ===================== DEVELOPER DRAWER ===================== -->
+  <aside id="developer-drawer" class="drawer" aria-label="Developer settings">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Developer Settings</h2>
+      <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close settings">✕</button>
+    </div>
+
+    <section class="drawer-section">
+      <h3 class="drawer-section-title">Connection Settings</h3>
+      <p class="drawer-hint">Connection uses an ephemeral token from the backend (<code>/api/token</code>).</p>
+      <div class="drawer-field">
+        <label for="model">Model ID</label>
+        <input type="text" id="model" value="gemini-3.1-flash-live-preview" placeholder="Enter model ID" />
+      </div>
+    </section>
+
+    <section class="drawer-section">
+      <h3 class="drawer-section-title">Voice & Behavior</h3>
+      <div class="drawer-field">
+        <label for="voiceSelect">Voice</label>
+        <select id="voiceSelect">
+          <option value="Kore" selected>Kore (Default)</option>
+          <option value="Puck">Puck</option>
+          <option value="Charon">Charon</option>
+          <option value="Fenrir">Fenrir</option>
+          <option value="Aoede">Aoede</option>
+        </select>
+      </div>
+      <div class="drawer-field">
+        <label for="temperature">Temperature: <span id="temperatureValue">1.0</span></label>
+        <input type="range" id="temperature" min="0.1" max="2.0" step="0.1" value="1.0" />
+        <small>Controls randomness (0.1–2.0).</small>
+      </div>
+    </section>
+
+    <section class="drawer-section">
+      <h3 class="drawer-section-title">Activity Detection</h3>
+      <div class="drawer-field drawer-field--checkbox">
+        <input type="checkbox" id="disableActivityDetection" />
+        <label for="disableActivityDetection">Disable automatic activity detection</label>
+      </div>
+      <div class="drawer-field">
+        <label for="silenceDuration">Silence duration (ms)</label>
+        <input type="number" id="silenceDuration" value="2000" min="500" max="10000" step="100" />
+      </div>
+      <div class="drawer-field">
+        <label for="prefixPadding">Prefix padding (ms)</label>
+        <input type="number" id="prefixPadding" value="500" min="0" max="2000" step="100" />
+      </div>
+      <div class="drawer-field">
+        <label for="endSpeechSensitivity">End of speech sensitivity</label>
+        <select id="endSpeechSensitivity">
+          <option value="END_SENSITIVITY_UNSPECIFIED" selected>Default</option>
+          <option value="END_SENSITIVITY_HIGH">High</option>
+          <option value="END_SENSITIVITY_LOW">Low</option>
+        </select>
+      </div>
+      <div class="drawer-field">
+        <label for="startSpeechSensitivity">Start of speech sensitivity</label>
+        <select id="startSpeechSensitivity">
+          <option value="START_SENSITIVITY_UNSPECIFIED" selected>Default</option>
+          <option value="START_SENSITIVITY_HIGH">High</option>
+          <option value="START_SENSITIVITY_LOW">Low</option>
+        </select>
+      </div>
+      <div class="drawer-field">
+        <label for="activityHandling">Activity Handling</label>
+        <select id="activityHandling">
+          <option value="ACTIVITY_HANDLING_UNSPECIFIED" selected>Default (Interrupts)</option>
+          <option value="START_OF_ACTIVITY_INTERRUPTS">Interrupt (Barge-in)</option>
+          <option value="NO_INTERRUPTION">No Interruption</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="drawer-section">
+      <h3 class="drawer-section-title">Media & Devices</h3>
+      <div class="drawer-field">
+        <label for="micSelect">Microphone</label>
+        <select id="micSelect">
+          <option value="">Default Microphone</option>
+        </select>
+      </div>
+      <div class="drawer-field">
+        <label for="volume">Output volume: <span id="volumeValue">80%</span></label>
+        <input type="range" id="volume" min="0" max="100" value="80" />
+      </div>
+    </section>
+
+    <section class="drawer-section">
+      <h3 class="drawer-section-title">Debug</h3>
+      <pre id="debugInfo" class="drawer-debug">Ready to connect...</pre>
+    </section>
+  </aside>
+
+  <!-- ===================== ADMIN DRAWER ===================== -->
+  <aside id="admin-drawer" class="drawer drawer--left" aria-label="Admin panel">
+    <div class="drawer-header">
+      <h2 class="drawer-title">
+        <span class="material-symbols-outlined" style="font-size:1.2rem; vertical-align:middle; margin-right:6px;">admin_panel_settings</span>
+        Form Fields Admin
+      </h2>
+      <button class="drawer-close-btn" id="adminCloseBtn" aria-label="Close admin">&#10005;</button>
+    </div>
+
+    <p class="drawer-hint">Add, edit, reorder, or remove the form fields that appear in the interview room. Changes are saved automatically and persist across sessions.</p>
+
+    <!-- Add New Field -->
+    <section class="drawer-section">
+      <h3 class="drawer-section-title">Add New Field</h3>
+      <div class="admin-add-form">
+        <div class="drawer-field">
+          <label for="admin-new-label-en">Label (English) *</label>
+          <input type="text" id="admin-new-label-en" placeholder="e.g. Marital Status" />
+        </div>
+        <div class="drawer-field">
+          <label for="admin-new-label-am">Label (Amharic)</label>
+          <input type="text" id="admin-new-label-am" placeholder="e.g. &#4840;&#4876;&#4651; &#4609;&#4752;&#4723;" />
+        </div>
+        <div class="drawer-field">
+          <label for="admin-new-type">Input Type</label>
+          <select id="admin-new-type">
+            <option value="text">Text</option>
+            <option value="number">Number</option>
+            <option value="date">Date</option>
+            <option value="tel">Phone</option>
+            <option value="email">Email</option>
+            <option value="textarea">Long Text</option>
+            <option value="select">Dropdown (select)</option>
+          </select>
+        </div>
+        <div class="drawer-field" id="admin-new-options-group" style="display:none;">
+          <label for="admin-new-options">Options (comma-separated)</label>
+          <input type="text" id="admin-new-options" placeholder="e.g. Single, Married, Divorced" />
+        </div>
+        <div class="drawer-field">
+          <label for="admin-new-placeholder">Placeholder</label>
+          <input type="text" id="admin-new-placeholder" placeholder="e.g. Enter marital status" />
+        </div>
+        <button class="admin-add-btn" id="admin-add-btn">
+          <span class="material-symbols-outlined" style="font-size:1rem; vertical-align:middle;">add_circle</span>
+          Add Field
+        </button>
+      </div>
+    </section>
+
+    <!-- Existing Fields List -->
+    <section class="drawer-section">
+      <h3 class="drawer-section-title">Current Fields</h3>
+      <p class="drawer-hint">Drag to reorder. Click edit to modify. Click the trash icon to remove.</p>
+      <div id="admin-field-list" class="admin-field-list">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- Actions -->
+    <section class="drawer-section">
+      <h3 class="drawer-section-title">Actions</h3>
+      <div class="admin-actions">
+        <button class="admin-reset-btn" id="admin-reset-btn">
+          <span class="material-symbols-outlined" style="font-size:1rem; vertical-align:middle;">restart_alt</span>
+          Reset to Defaults
+        </button>
+      </div>
+    </section>
+  </aside>
+
+  <!-- Admin Edit Modal (appears when editing a field) -->
+  <div class="admin-modal-overlay" id="admin-edit-modal" style="display:none;">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h3>Edit Field</h3>
+        <button class="drawer-close-btn" id="admin-modal-close">&#10005;</button>
+      </div>
+      <div class="admin-modal-body">
+        <input type="hidden" id="admin-edit-id" />
+        <div class="drawer-field">
+          <label for="admin-edit-label-en">Label (English)</label>
+          <input type="text" id="admin-edit-label-en" />
+        </div>
+        <div class="drawer-field">
+          <label for="admin-edit-label-am">Label (Amharic)</label>
+          <input type="text" id="admin-edit-label-am" />
+        </div>
+        <div class="drawer-field">
+          <label for="admin-edit-type">Input Type</label>
+          <select id="admin-edit-type">
+            <option value="text">Text</option>
+            <option value="number">Number</option>
+            <option value="date">Date</option>
+            <option value="tel">Phone</option>
+            <option value="email">Email</option>
+            <option value="textarea">Long Text</option>
+            <option value="select">Dropdown (select)</option>
+          </select>
+        </div>
+        <div class="drawer-field" id="admin-edit-options-group" style="display:none;">
+          <label for="admin-edit-options">Options (comma-separated)</label>
+          <input type="text" id="admin-edit-options" />
+        </div>
+        <div class="drawer-field">
+          <label for="admin-edit-placeholder">Placeholder</label>
+          <input type="text" id="admin-edit-placeholder" />
+        </div>
+      </div>
+      <div class="admin-modal-footer">
+        <button class="admin-modal-cancel" id="admin-modal-cancel">Cancel</button>
+        <button class="admin-modal-save" id="admin-modal-save">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden elements for backward compatibility -->
+  <div style="display:none">
+    <textarea id="systemInstructions"></textarea>
+    <input type="checkbox" id="enableInputTranscription" checked />
+    <input type="checkbox" id="enableOutputTranscription" checked />
+    <input type="checkbox" id="enableGrounding" />
+    <input type="checkbox" id="enableAlertTool" />
+    <input type="checkbox" id="enableCssStyleTool" />
+    <button id="connectBtn"></button>
+    <button id="disconnectBtn"></button>
+    <span id="connectionStatus"></span>
+    <button id="startAudioBtn"></button>
+    <div id="chatContainer"></div>
+    <span id="setupJsonDisplay"></span>
+    <details id="setupJsonSection"></details>
+    <select id="cameraSelect"></select>
+  </div>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script src="src/utils/prompts.js"></script>
+  <script src="src/services/geminilive.js"></script>
+  <script src="src/services/mediaUtils.js"></script>
+  <script src="src/services/tools.js"></script>
+  <script src="src/main.js"></script>
+
+</body>
+
+</html>

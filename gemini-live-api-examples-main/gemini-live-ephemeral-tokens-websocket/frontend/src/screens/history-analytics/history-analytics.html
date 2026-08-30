@@ -1,0 +1,214 @@
+<div class="history-screen-wrapper">
+  
+  <!-- Header Section -->
+  <header class="app-header history-header-override">
+    <div class="header-brand">
+      <h1 class="brand-title" style="color: var(--color-primary)">History</h1>
+    </div>
+    <div class="header-actions">
+      <!-- Profile placeholder icon for now -->
+      <div class="insight-avatars" style="margin: 0; width: 32px; height: 32px; flex-shrink: 0;">
+        <img alt="Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNzoVbmg1clBmCcleZO-zfosT_xzE8Jl_2fhDmNK_AzHQE-mXEKjy9krFIoKtJS5Fd13OKYi17eLjfP8Hh2Rka5tdY52fr7LpgplqtFEi6EGTtALAAQmre72oC3uGoGyDCOn4K3EpRG6yFD1xszkTB9DKjvKbMlzDnhDd6YBrz5a42I4cKc1kejJAv1Rzakizxp-Qr3kg9eL3uZ6LhaHhirzqZk3D9phKvDsY5V7D3VHr_dpTbkIwkaw" class="insight-avatar-img"/>
+      </div>
+    </div>
+  </header>
+
+  <main class="history-main-content">
+    
+    <div class="history-page-header">
+      <h1 class="history-page-title">History &amp; Analytics</h1>
+      <p class="history-page-subtitle">Track your interview performance over time.</p>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="history-summary-grid">
+      
+      <!-- Avg Score Card -->
+      <div class="history-summary-card">
+        <div class="history-summary-bg history-bg-primary"></div>
+        <div class="history-summary-header">
+          <span class="material-symbols-outlined">analytics</span>
+          <span class="history-summary-label">Avg Score</span>
+        </div>
+        <div class="history-summary-value-container">
+          <span class="history-summary-value">78</span><span class="history-summary-value-muted">/100</span>
+        </div>
+        <div class="history-summary-footer history-footer-up">
+          <span class="material-symbols-outlined history-footer-icon">trending_up</span>
+          <span>+4% this week</span>
+        </div>
+      </div>
+      
+      <!-- Sessions Card -->
+      <div class="history-summary-card">
+        <div class="history-summary-bg history-bg-secondary"></div>
+        <div class="history-summary-header">
+          <span class="material-symbols-outlined">history</span>
+          <span class="history-summary-label">Sessions</span>
+        </div>
+        <div class="history-summary-value-container">
+          <span class="history-summary-value">12</span>
+        </div>
+        <div class="history-summary-footer history-footer-neutral">
+          <span class="material-symbols-outlined history-footer-icon">schedule</span>
+          <span>4h 20m total</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Score Trend Chart (SVG) -->
+    <div class="history-chart-card">
+      <div class="history-chart-header">
+        <h2 class="history-section-title">Score Trend</h2>
+        <select class="history-chart-select">
+          <option>Last 30 Days</option>
+          <option>Last 3 Months</option>
+          <option>All Time</option>
+        </select>
+      </div>
+      
+      <div class="history-chart-container">
+        <svg class="history-chart-svg" preserveAspectRatio="none" viewBox="0 0 100 50">
+          <!-- Grid lines -->
+          <line class="chart-grid-line" x1="0" x2="100" y1="10" y2="10"></line>
+          <line class="chart-grid-line" x1="0" x2="100" y1="25" y2="25"></line>
+          <line class="chart-grid-line" x1="0" x2="100" y1="40" y2="40"></line>
+          
+          <!-- Y-axis Labels (Simulated) -->
+          <text class="chart-axis-label" x="-2" y="11">100</text>
+          <text class="chart-axis-label" x="-2" y="26">75</text>
+          <text class="chart-axis-label" x="-2" y="41">50</text>
+          
+          <!-- Line Path -->
+          <path class="chart-line-path" d="M 0 45 Q 10 40, 20 35 T 40 20 T 60 25 T 80 15 T 100 10"></path>
+          
+          <!-- Data Points -->
+          <circle class="chart-data-point" cx="20" cy="35" r="1.5"></circle>
+          <circle class="chart-data-point" cx="40" cy="20" r="1.5"></circle>
+          <circle class="chart-data-point" cx="60" cy="25" r="1.5"></circle>
+          <circle class="chart-data-point" cx="80" cy="15" r="1.5"></circle>
+          <circle class="chart-data-point pulse-point" cx="100" cy="10" r="1.5"></circle>
+          
+          <!-- Area under curve (Gradient) -->
+          <linearGradient id="chart-gradient" x1="0" x2="0" y1="0" y2="1">
+            <stop class="chart-gradient-stop-start" offset="0%"></stop>
+            <stop class="chart-gradient-stop-end" offset="100%"></stop>
+          </linearGradient>
+          <path class="chart-area-path" d="M 0 45 Q 10 40, 20 35 T 40 20 T 60 25 T 80 15 T 100 10 L 100 50 L 0 50 Z" fill="url(#chart-gradient)"></path>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Recent Activity List -->
+    <div class="history-activity-section">
+      <div class="history-activity-header">
+        <h2 class="history-section-title">Recent Activity</h2>
+        <button class="history-view-all-btn">View All</button>
+      </div>
+      
+      <div class="history-activity-list">
+        
+        <!-- Item 1 -->
+        <div class="history-activity-card">
+          <div class="activity-card-top">
+            <div class="activity-card-info">
+              <h3 class="activity-card-title">Pilot Interview</h3>
+              <span class="activity-card-date">
+                <span class="material-symbols-outlined">calendar_today</span>
+                Oct 24, 2023
+              </span>
+            </div>
+            <div class="activity-card-score">
+              <span class="activity-score-dot" style="background-color: var(--color-accent)"></span>
+              85
+            </div>
+          </div>
+          <div class="activity-card-bottom">
+            <div class="activity-tags">
+              <span class="activity-tag tag-primary">Technical</span>
+              <span class="activity-tag tag-neutral">Behavioral</span>
+            </div>
+            <button class="activity-report-btn">
+              Report
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Item 2 -->
+        <div class="history-activity-card">
+          <div class="activity-card-top">
+            <div class="activity-card-info">
+              <h3 class="activity-card-title">Visa Interview</h3>
+              <span class="activity-card-date">
+                <span class="material-symbols-outlined">calendar_today</span>
+                Oct 18, 2023
+              </span>
+            </div>
+            <div class="activity-card-score">
+              <span class="activity-score-dot" style="background-color: var(--color-outline)"></span>
+              72
+            </div>
+          </div>
+          <div class="activity-card-bottom">
+            <div class="activity-tags">
+              <span class="activity-tag tag-primary">Compliance</span>
+            </div>
+            <button class="activity-report-btn">
+              Report
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="history-activity-card">
+          <div class="activity-card-top">
+            <div class="activity-card-info">
+              <h3 class="activity-card-title">Initial Screening</h3>
+              <span class="activity-card-date">
+                <span class="material-symbols-outlined">calendar_today</span>
+                Oct 05, 2023
+              </span>
+            </div>
+            <div class="activity-card-score">
+              <span class="activity-score-dot" style="background-color: var(--color-danger)"></span>
+              61
+            </div>
+          </div>
+          <div class="activity-card-bottom">
+            <div class="activity-tags">
+              <span class="activity-tag tag-neutral">General</span>
+            </div>
+            <button class="activity-report-btn">
+              Report
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="nav-container">
+      <a href="#dashboard" class="nav-item">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span class="nav-label">Home</span>
+      </a>
+      <a href="#history" class="nav-item active">
+        <span class="material-symbols-outlined">history</span>
+        <span class="nav-label">History</span>
+      </a>
+      <a href="#profile" class="nav-item">
+        <span class="material-symbols-outlined">account_circle</span>
+        <span class="nav-label">Profile</span>
+      </a>
+    </div>
+  </nav>
+
+</div>

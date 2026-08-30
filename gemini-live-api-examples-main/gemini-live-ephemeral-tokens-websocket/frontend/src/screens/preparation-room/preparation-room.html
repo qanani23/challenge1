@@ -1,0 +1,54 @@
+<div class="prep-room-container">
+  
+  <!-- Image Header Container -->
+  <div class="prep-header-section">
+    <!-- Optional background image -->
+    <div class="prep-bg-image"></div>
+    <div class="prep-bg-overlay"></div>
+    
+    <div class="prep-avatar-container">
+      <!-- The avatar image changes based on the selected voice -->
+      <img id="prep-avatar" alt="AI Mentor Avatar" src="https://api.dicebear.com/7.x/bottts/svg?seed=Fenrir&backgroundColor=0090a9"/>
+      <div class="prep-avatar-badge"></div>
+    </div>
+    <h2 class="prep-camera-title">Interviewer Preview</h2>
+    <p class="prep-camera-subtitle" id="prep-interviewer-name">AI Interviewer</p>
+  </div>
+  
+  <!-- Interview Details Card -->
+  <div class="prep-details-card glass-surface">
+    <div class="prep-details-header">
+      <div class="prep-details-text">
+        <span class="prep-tag">Technical Assessment</span>
+        <h2 id="prep-title" class="prep-title">Pilot Interview</h2>
+        <p id="prep-description" class="prep-description">Focus: System Architecture &amp; Problem Solving</p>
+      </div>
+      <div class="prep-icon-box">
+        <span id="prep-icon" class="material-symbols-outlined">code</span>
+      </div>
+    </div>
+    
+    <hr class="prep-divider" />
+    
+    <div class="prep-interviewer-selector-container">
+      <div class="prep-interviewer-info">
+        <span class="prep-label">Your Interviewer</span>
+        <select id="prep-voice-select" class="prep-voice-select">
+          <option value="Puck">Puck - Friendly & Upbeat</option>
+          <option value="Charon">Charon - Formal & Professional</option>
+          <option value="Kore">Kore - Calm & Supportive</option>
+          <option value="Fenrir">Fenrir - Direct & Technical</option>
+          <option value="Aoede">Aoede - Conversational</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Floating Action Button -->
+  <div class="prep-action-bar">
+    <button id="start-interview-btn" class="prep-start-btn">
+      START INTERVIEW
+      <span class="material-symbols-outlined">arrow_forward</span>
+    </button>
+  </div>
+</div>

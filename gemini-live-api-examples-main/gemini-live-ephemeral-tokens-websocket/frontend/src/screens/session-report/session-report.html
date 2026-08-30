@@ -1,0 +1,140 @@
+<div class="report-screen-wrapper">
+  <!-- Header -->
+  <header class="report-header">
+    <div class="report-header-inner">
+      <button id="report-back-btn" class="report-header-btn">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <div class="report-header-title-container">
+        <h1 class="report-header-title">Session Report</h1>
+      </div>
+    </div>
+  </header>
+
+  <main class="report-main-content">
+    
+    <!-- Loading Overlay -->
+    <div id="report-loading-overlay" class="report-loading-overlay">
+      <div class="report-loading-spinner"></div>
+      <p>Analyzing your interview...</p>
+    </div>
+
+    <!-- Hero Score Section -->
+    <section class="report-card report-hero-score">
+      <div class="report-hero-score-bg">
+        <svg class="report-pulse-svg" preserveAspectRatio="none" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="score-grad" x1="0%" x2="100%" y1="0%" y2="100%">
+              <stop offset="0%" style="stop-color: #4cd7f6"></stop>
+              <stop offset="100%" style="stop-color: transparent"></stop>
+            </linearGradient>
+          </defs>
+          <circle class="animate-pulse-circle" cx="50" cy="50" fill="url(#score-grad)" r="40"></circle>
+        </svg>
+      </div>
+      
+      <div class="report-hero-score-content">
+        <div class="report-score-circle">
+          <div class="report-score-text-container">
+            <span id="report-score-value" class="report-score-value">--</span>
+            <span class="report-score-label">Score</span>
+          </div>
+        </div>
+        <h2 id="report-hero-title" class="report-hero-title">Generating...</h2>
+        <p class="report-hero-subtitle">
+          Your full analysis will appear here shortly.
+        </p>
+      </div>
+    </section>
+
+    <!-- Performance Overview Bento Grid -->
+    <div class="report-bento-grid">
+      <!-- Strengths Card -->
+      <div class="report-card report-card-lowest">
+        <div class="report-card-header">
+          <span class="material-symbols-outlined report-card-icon-verified">verified</span>
+          <h3 class="report-card-title">Key Strengths</h3>
+        </div>
+        <div id="report-strengths-container" class="report-tags-container">
+          <!-- Dynamically filled -->
+        </div>
+      </div>
+
+      <!-- Area for Improvement -->
+      <div class="report-card report-card-lowest">
+        <div class="report-card-header">
+          <span class="material-symbols-outlined report-card-icon-trending">trending_up</span>
+          <h3 class="report-card-title">Growth Opportunities</h3>
+        </div>
+        <ul id="report-growth-container" class="report-growth-list">
+          <!-- Dynamically filled -->
+        </ul>
+      </div>
+    </div>
+
+    <!-- Detailed Metrics -->
+    <section class="report-card report-card-lowest">
+      <h3 class="report-card-title report-metrics-title">Detailed Breakdown</h3>
+      <div class="report-metrics-container">
+        
+        <!-- Metric 1 -->
+        <div class="report-metric-item">
+          <div class="report-metric-header">
+            <span class="report-metric-name">Communication Clarity</span>
+            <span id="report-metric-1-val" class="report-metric-value">0%</span>
+          </div>
+          <div class="report-progress-bar">
+            <div id="report-metric-1-fill" class="report-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Metric 2 -->
+        <div class="report-metric-item">
+          <div class="report-metric-header">
+            <span class="report-metric-name">Problem Solving</span>
+            <span id="report-metric-2-val" class="report-metric-value">0%</span>
+          </div>
+          <div class="report-progress-bar">
+            <div id="report-metric-2-fill" class="report-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Metric 3 -->
+        <div class="report-metric-item">
+          <div class="report-metric-header">
+            <span class="report-metric-name">Domain Expertise</span>
+            <span id="report-metric-3-val" class="report-metric-value">0%</span>
+          </div>
+          <div class="report-progress-bar">
+            <div id="report-metric-3-fill" class="report-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coach Insight Card -->
+    <div class="report-coach-insight">
+      <div class="report-coach-icon-container">
+        <div class="report-coach-icon">
+          <span class="material-symbols-outlined">smart_toy</span>
+        </div>
+      </div>
+      <div class="report-coach-text-container">
+        <p id="report-coach-insight-text" class="report-coach-text">
+          "..."
+        </p>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="report-action-buttons">
+      <button id="report-practice-btn" class="report-btn-primary">
+        Practice Again
+      </button>
+      <button id="report-share-btn" class="report-btn-secondary">
+        Share with Mentor
+      </button>
+    </div>
+
+  </main>
+</div>

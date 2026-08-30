@@ -1,0 +1,418 @@
+/* History & Analytics Specific Styles */
+
+.history-screen-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); /* space for nav */
+}
+
+/* Header Override */
+.history-header-override {
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04);
+}
+
+.history-main-content {
+  flex: 1;
+  padding-top: 5rem;
+  padding-left: var(--space-2);
+  padding-right: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  opacity: 0;
+  animation: history-fade-in 0.4s ease-out forwards;
+}
+
+@keyframes history-fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Page Header */
+.history-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.history-page-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.history-page-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* Summary Grid */
+.history-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.history-summary-card {
+  position: relative;
+  background-color: var(--color-surface);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-ambient);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.history-summary-card:hover {
+  transform: translateY(-2px);
+}
+
+.history-summary-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.history-summary-card:hover .history-summary-bg {
+  opacity: 1;
+}
+
+.history-bg-primary {
+  background: linear-gradient(to bottom right, rgba(19, 27, 46, 0.05), transparent);
+}
+
+.history-bg-secondary {
+  background: linear-gradient(to bottom right, rgba(81, 95, 116, 0.05), transparent);
+}
+
+.history-summary-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-muted);
+}
+
+.history-summary-header .material-symbols-outlined {
+  font-size: 20px;
+}
+
+.history-summary-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.history-summary-value-container {
+  display: flex;
+  align-items: baseline;
+  color: var(--color-primary);
+}
+
+.history-summary-value {
+  font-family: 'Inter', sans-serif;
+  font-size: 48px;
+  line-height: 56px;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.history-summary-value-muted {
+  font-size: 24px;
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.history-summary-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+}
+
+.history-footer-up {
+  color: var(--color-accent);
+}
+
+.history-footer-neutral {
+  color: var(--color-text-muted);
+}
+
+.history-footer-icon {
+  font-size: 16px !important;
+}
+
+/* Score Trend Chart */
+.history-chart-card {
+  background-color: var(--color-surface);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: var(--shadow-ambient);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.history-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.history-section-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.history-chart-select {
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.history-chart-container {
+  position: relative;
+  width: 100%;
+  height: 12rem;
+  margin-top: 0.5rem;
+}
+
+.history-chart-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.chart-grid-line {
+  stroke: var(--color-border);
+  stroke-width: 0.5;
+  stroke-dasharray: 1 2;
+}
+
+.chart-axis-label {
+  fill: var(--color-text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 3px;
+  text-anchor: end;
+}
+
+.chart-line-path {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.chart-data-point {
+  fill: var(--color-surface);
+  stroke: var(--color-accent);
+  stroke-width: 0.5;
+}
+
+.pulse-point {
+  fill: var(--color-accent);
+  stroke: var(--color-surface);
+  animation: pulse-ring 2s infinite;
+}
+
+.chart-gradient-stop-start {
+  stop-color: var(--color-accent);
+  stop-opacity: 0.2;
+}
+
+.chart-gradient-stop-end {
+  stop-color: var(--color-accent);
+  stop-opacity: 0;
+}
+
+/* Activity Section */
+.history-activity-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.history-activity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.history-view-all-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.history-view-all-btn:hover {
+  text-decoration: underline;
+}
+
+.history-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.history-activity-card {
+  background-color: var(--color-surface);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: var(--shadow-ambient);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.history-activity-card:hover {
+  border-color: rgba(76, 215, 246, 0.5); /* tertiary-fixed-dim */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.activity-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.activity-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.activity-card-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+  transition: color 0.2s;
+}
+
+.history-activity-card:hover .activity-card-title {
+  color: var(--color-accent-dark); /* on-tertiary-fixed-variant */
+}
+
+.activity-card-date {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.activity-card-date .material-symbols-outlined {
+  font-size: 14px;
+}
+
+.activity-card-score {
+  background-color: var(--color-bg);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.activity-score-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.activity-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.activity-tags {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.activity-tag {
+  padding: 0.125rem 0.5rem;
+  border-radius: 2px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.tag-primary {
+  background-color: #131b2e; /* primary-container */
+  color: #7c839b; /* on-primary-container */
+}
+
+.tag-neutral {
+  background-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.activity-report-btn {
+  background: transparent;
+  border: 1px solid var(--color-outline);
+  color: var(--color-text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.activity-report-btn:hover {
+  background-color: var(--color-border);
+}
+
+.activity-report-btn .material-symbols-outlined {
+  font-size: 16px;
+}

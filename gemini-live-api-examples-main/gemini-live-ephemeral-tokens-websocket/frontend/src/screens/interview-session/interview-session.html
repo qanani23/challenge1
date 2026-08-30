@@ -1,0 +1,55 @@
+<div class="session-container">
+  <!-- Top Bar (Session Info) -->
+  <div class="session-topbar">
+    <div class="session-title-group">
+      <div class="recording-indicator"></div>
+      <span class="session-title" id="interview-session-title">Interview Session</span>
+    </div>
+    <div class="session-timer-group">
+      <span class="material-symbols-outlined timer-icon">timer</span>
+      <span class="session-timer-text" id="session-timer">00:00</span>
+    </div>
+  </div>
+
+  <!-- Chat Area -->
+  <div class="chat-container" id="chat-container">
+    <!-- Messages will be injected here by interview-session.js -->
+  </div>
+
+  <!-- Bottom Controls (Fixed) -->
+  <div class="bottom-controls">
+    <!-- Waveform Visualizer -->
+    <div class="waveform-container" id="waveform">
+      <div class="wave-bar" style="animation-delay: 0ms"></div>
+      <div class="wave-bar" style="animation-delay: 200ms"></div>
+      <div class="wave-bar" style="animation-delay: 400ms"></div>
+      <div class="wave-bar" style="animation-delay: 100ms"></div>
+      <div class="wave-bar" style="animation-delay: 300ms"></div>
+      <div class="wave-bar" style="animation-delay: 500ms"></div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons-row">
+      <button id="mute-toggle-btn" class="control-btn mute-btn">
+        <span class="material-symbols-outlined">mic</span>
+      </button>
+
+      <button id="center-mic-btn" class="control-btn center-mic-btn">
+        <div class="center-mic-bg"></div>
+        <span class="material-symbols-outlined">mic</span>
+      </button>
+
+      <button id="end-session-btn" class="control-btn end-btn">
+        <span class="material-symbols-outlined">call_end</span>
+      </button>
+    </div>
+
+    <div class="mic-mode-group">
+      <span class="mic-mode-hint" id="mic-mode-hint">Hold to speak</span>
+      <select id="mic-mode-select" class="mic-mode-select">
+        <option value="hold">Hold to Speak</option>
+        <option value="continuous">Continuous Speaking</option>
+      </select>
+    </div>
+  </div>
+</div>
